@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Randall-MC — Portafolio</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.left='0';this.style.width='auto';">Saltar al contenido</a>
+  <header role="banner" style="background:var(--color-primary);color:#fff;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+      <h1 style="margin:0;font-size:1.25rem;">Randall‑MC</h1>
+      <nav role="navigation" aria-label="Navegación principal">
+        <ul style="list-style:none;margin:0;padding:0;display:flex;gap:1rem;">
+          <li><a href="index.html" style="color:inherit;">Inicio</a></li>
+          <li><a href="about.html" style="color:inherit;">Sobre mí</a></li>
+          <li><a href="resources.html" style="color:inherit;">Recursos</a></li>
+          <li><a href="projects/" style="color:inherit;">Proyectos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" role="main" class="container" style="padding-top:1rem;">
+    <section aria-labelledby="hero-title">
+      <h2 id="hero-title">Hola — soy Randall</h2>
+      <p>Desarrollador web centrado en experiencias accesibles y rendimiento. Trabajo con HTML, CSS y JavaScript para construir sitios estáticos y aplicaciones ligeras.</p>
+    </section>
+
+    <section aria-labelledby="work-title">
+      <h3 id="work-title">Proyectos destacados</h3>
+      <p>Visita la carpeta <a href="projects/">projects/</a> para ver demos y descripciones. Cada proyecto incluye una breve descripción y enlaces.</p>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <h3 id="contact-title">Contacto</h3>
+      <p>Correo: <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </section>
+  </main>
+
+  <footer role="contentinfo" style="padding:1rem;text-align:center;color:#666;">
+    <div class="container">
+      <p style="margin:0;">© <span id="year"></span> Randall‑MC. Sitio accesible y responsive.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
