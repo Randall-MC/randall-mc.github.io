@@ -3,49 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Randall-MC — Portafolio</title>
+  <title>Randall‑MC — Portafolio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.left='0';this.style.width='auto';">Saltar al contenido</a>
-  <header role="banner" style="background:var(--color-primary);color:#fff;">
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
-      <h1 style="margin:0;font-size:1.25rem;">Randall‑MC</h1>
-      <nav role="navigation" aria-label="Navegación principal">
-        <ul style="list-style:none;margin:0;padding:0;display:flex;gap:1rem;">
-          <li><a href="index.html" style="color:inherit;">Inicio</a></li>
-          <li><a href="about.html" style="color:inherit;">Sobre mí</a></li>
-          <li><a href="resources.html" style="color:inherit;">Recursos</a></li>
-          <li><a href="projects/" style="color:inherit;">Proyectos</a></li>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#home" class="logo">Randall‑MC</a>
+        <p class="tagline">Diseño web accesible & rendimiento</p>
+      </div>
+
+      <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Abrir menú">☰</button>
+
+      <nav id="primary-navigation" class="primary-nav" role="navigation" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#about">Sobre mí</a></li>
+          <li><a href="#projects">Proyectos</a></li>
+          <li><a href="resources.html">Recursos</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" role="main" class="container" style="padding-top:1rem;">
-    <section aria-labelledby="hero-title">
-      <h2 id="hero-title">Hola — soy Randall</h2>
-      <p>Desarrollador web centrado en experiencias accesibles y rendimiento. Trabajo con HTML, CSS y JavaScript para construir sitios estáticos y aplicaciones ligeras.</p>
+  <main id="main" role="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">Hola — soy Randall</h1>
+        <p class="lead">Construyo sitios y experiencias web rápidas, accesibles y con carácter. Me especializo en HTML semántico, CSS moderno y JavaScript ligero.</p>
+        <p><a class="cta" href="#projects">Ver proyectos</a> <a class="muted" href="mailto:hello@example.com">Contacto</a></p>
+      </div>
     </section>
 
-    <section aria-labelledby="work-title">
-      <h3 id="work-title">Proyectos destacados</h3>
-      <p>Visita la carpeta <a href="projects/">projects/</a> para ver demos y descripciones. Cada proyecto incluye una breve descripción y enlaces.</p>
+    <section id="about" class="panel" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">Sobre mí</h2>
+        <p>Apasionado por la web abierta, la accesibilidad y la performance. Trabajo en proyectos que priorizan a las personas y la mantenibilidad.</p>
+        <ul class="skills" aria-label="Habilidades">
+          <li>HTML semántico</li>
+          <li>CSS moderno (variables, grid, flex)</li>
+          <li>JavaScript accesible y progresivo</li>
+        </ul>
+      </div>
     </section>
 
-    <section aria-labelledby="contact-title">
-      <h3 id="contact-title">Contacto</h3>
-      <p>Correo: <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <section id="projects" class="panel" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title">Proyectos destacados</h2>
+        <div class="projects-grid" role="list">
+          <article class="card" role="listitem">
+            <h3>Proyecto A</h3>
+            <p>Breve descripción del proyecto. Enlaces y demo en la carpeta projects/.</p>
+            <p><a href="projects/">Más</a></p>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Proyecto B</h3>
+            <p>Breve descripción del proyecto.</p>
+            <p><a href="projects/">Más</a></p>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer role="contentinfo" style="padding:1rem;text-align:center;color:#666;">
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <p style="margin:0;">© <span id="year"></span> Randall‑MC. Sitio accesible y responsive.</p>
+      <p>© <span id="year"></span> Randall‑MC — <a href="resources.html">Recursos</a></p>
     </div>
   </footer>
 
-  <script src="scripts/main.js"></script>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>
+    // Accessibility helpers: skip-link handled by CSS. Mobile nav toggle
+    const btn = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-navigation');
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+          target.focus({preventScroll:true});
+        }
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="scripts/main.js" defer></script>
 </body>
 </html>
