@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Randall‑MC — Portafolio</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -34,19 +34,21 @@
     <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="container">
         <h1 id="hero-title">Hola — soy Randall</h1>
-        <p class="lead">Construyo sitios y experiencias web rápidas, accesibles y con carácter. Me especializo en HTML semántico, CSS moderno y JavaScript ligero.</p>
-        <p><a class="cta" href="#projects">Ver proyectos</a> <a class="muted" href="mailto:hello@example.com">Contacto</a></p>
+        <p class="lead">Diseño y desarrollo experiencias web profesionales: rendimiento extremo, accesibilidad real y diseño atemporal. Trabajo con HTML semántico, CSS moderno y JavaScript minimalista.</p>
+        <p class="hero-meta">Disponible para proyectos freelance · <a class="muted" href="mailto:hello@example.com">hello@example.com</a></p>
+        <p><a class="cta" href="#projects">Ver proyectos</a> <a class="muted" href="#about">Sobre mí</a></p>
       </div>
     </section>
 
     <section id="about" class="panel" aria-labelledby="about-title">
       <div class="container">
         <h2 id="about-title">Sobre mí</h2>
-        <p>Apasionado por la web abierta, la accesibilidad y la performance. Trabajo en proyectos que priorizan a las personas y la mantenibilidad.</p>
+        <p>Soy un desarrollador front-end con más de 8 años creando interfaces limpias y accesibles. Me enfoco en rendimiento, mantenibilidad y experiencias inclusivas. He colaborado con startups y equipos remotos para convertir ideas en productos reales.</p>
         <ul class="skills" aria-label="Habilidades">
           <li>HTML semántico</li>
-          <li>CSS moderno (variables, grid, flex)</li>
-          <li>JavaScript accesible y progresivo</li>
+          <li>CSS moderno (variables, Grid, Flexbox, BEM)</li>
+          <li>JavaScript: ES2020+, accesibilidad progresiva</li>
+          <li>Optimización de rendimiento y SEO técnico</li>
         </ul>
       </div>
     </section>
@@ -56,15 +58,24 @@
         <h2 id="projects-title">Proyectos destacados</h2>
         <div class="projects-grid" role="list">
           <article class="card" role="listitem">
-            <h3>Proyecto A</h3>
-            <p>Breve descripción del proyecto. Enlaces y demo en la carpeta projects/.</p>
-            <p><a href="projects/">Más</a></p>
+            <h3>Atlas UI Kit</h3>
+            <p>Kit de componentes accesibles y temable, con documentación y tokens de diseño. Implementado con CSS custom properties y componentes ligeros.</p>
+            <p><strong>Tecnologías:</strong> HTML, CSS, JS</p>
+            <p><a href="projects/atlas/">Ver repo / demo</a></p>
           </article>
 
           <article class="card" role="listitem">
-            <h3>Proyecto B</h3>
-            <p>Breve descripción del proyecto.</p>
-            <p><a href="projects/">Más</a></p>
+            <h3>Velocidoc</h3>
+            <p>Documentación técnica optimizada para velocidad y navegación offline. Renderizado estático con navegación instantánea.</p>
+            <p><strong>Tecnologías:</strong> HTML estático, Service Worker</p>
+            <p><a href="projects/velocidoc/">Ver repo / demo</a></p>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Portfolio Interactivo</h3>
+            <p>Portafolio personal con animaciones CSS suaves, modo oscuro por defecto y enfoque en accesibilidad.</p>
+            <p><strong>Tecnologías:</strong> HTML, CSS, JS</p>
+            <p><a href="#projects">Leer más</a></p>
           </article>
         </div>
       </div>
